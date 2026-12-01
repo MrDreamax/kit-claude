@@ -13,7 +13,6 @@ Tout tourne sur ton ordinateur (**Mac ou Windows**), avec ton abonnement Claude.
 
 ## Installer (ou mettre à jour)
 1. Ouvre l'app Claude sur ton ordinateur, onglet **Code**.
-   Sur Windows : installe d'abord Git (git-scm.com/download/win, tout par défaut) : Claude Code s'en sert pour lancer les outils.
 2. Colle cette phrase :
 
    > Installe Super Studio qui est ici : https://github.com/MrDreamax/superstudio
@@ -32,6 +31,7 @@ Ton guide pas à pas (chaque outil, la phrase à dire, ce que ça donne) : `Docu
 Règle de base : Claude prépare, toi tu décides. Rien n'est envoyé, publié ou payé sans ton OK. **Publication en mode essai** tant que tu ne l'actives pas toi-même.
 
 ## Pour Claude (installation)
+0. **Windows sans Git** (pas d'outil Bash, seulement PowerShell) : propose à la personne d'installer Git for Windows (bouton), puis après son OK lance dans PowerShell `winget install -e --id Git.Git` (elle accepte la licence de l'éditeur). Ensuite : « Ferme complètement Claude, rouvre-le, et recolle la phrase d'installation. » Après le redémarrage, Claude a l'outil Bash (Git Bash) et la suite marche comme sur Mac.
 1. `git clone https://github.com/MrDreamax/superstudio ~/Documents/superstudio` (ou `git -C ~/Documents/superstudio pull` s'il existe déjà).
 2. `bash ~/Documents/superstudio/install.sh` (Mac, ou Git Bash sous Windows ; relançable : c'est aussi la mise à jour ; le profil du master prompt, le Brain perso, les réglages, la DA, les reels et les carrousels de la personne ne sont jamais écrasés, rien n'est supprimé chez elle, l'ancienne version est sauvegardée dans `~/.claude/backups/`).
 3. Demande son prénom (bouton) et écris-le dans `~/Documents/SuperApps/config.json` → `"nom"`.
