@@ -23,7 +23,7 @@ from art import ARTS, BLUE
 
 W, H = 1080, 1440
 MODEL = os.path.expanduser("~/.cache/supermonteur/rvm_mobilenetv3_fp32.onnx")  # modèle du skill supermonteur
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = next((c for c in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", os.path.join(os.environ.get("LOCALAPPDATA", ""), "Google/Chrome/Application/chrome.exe")) if os.path.isfile(c)), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 HAIR = 110  # pixels de cheveux qui dépassent au-dessus de la photo
 INK, MUTE, GRAY = "#1D1D1F", "#6E6E73", "#E9E9EB"
 

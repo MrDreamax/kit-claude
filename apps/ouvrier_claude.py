@@ -17,7 +17,7 @@ def trouver_claude():
     p = shutil.which("claude")
     if p:
         return p
-    for c in [os.path.expanduser("~/.local/bin/claude"), os.path.expanduser("~/.claude/local/claude"),
+    for c in [os.path.expanduser("~/.local/bin/claude"), os.path.expanduser("~/.local/bin/claude.exe"), os.path.expanduser("~/.claude/local/claude"),
               "/opt/homebrew/bin/claude", "/usr/local/bin/claude"]:
         if os.path.exists(c):
             return c

@@ -480,7 +480,7 @@ if P("index.html"):
             except subprocess.TimeoutExpired:
                 import signal
                 try: os.killpg(z.pid, signal.SIGKILL)
-                except Exception: pass
+                except Exception: z.kill()   # Windows : pas de groupe de processus
                 z.communicate()
                 raise
             txt = out_.strip().splitlines()

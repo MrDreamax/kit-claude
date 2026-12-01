@@ -1,7 +1,7 @@
 # Super Studio : Claude, réglé pour vendre et créer du contenu
 
 Un seul lien installe tout : ta mémoire (le Brain, déjà remplie de fiches d'experts), ton master prompt, une équipe d'agents et 26 outils pour démarrer, créer ton contenu et vendre.
-Tout tourne sur ton Mac, avec ton abonnement Claude. Tu parles à Claude dans le chat : il n'y a aucune appli à ouvrir.
+Tout tourne sur ton ordinateur (**Mac ou Windows**), avec ton abonnement Claude. Tu parles à Claude dans le chat : il n'y a aucune appli à ouvrir.
 
 ## Avant de commencer
 1. **Claude (obligatoire)** : l'app sur claude.ai/download, abonnement Pro ou plus (le gratuit n'ouvre pas l'onglet Code).
@@ -12,7 +12,8 @@ Tout tourne sur ton Mac, avec ton abonnement Claude. Tu parles à Claude dans le
 6. **Conseillés** : Wispr Flow (wisprflow.ai, tu dictes au lieu d'écrire), Obsidian (obsidian.md, pour lire ta mémoire), Fathom (fathom.video, tes appels transcrits).
 
 ## Installer (ou mettre à jour)
-1. Ouvre l'app Claude sur ton Mac, onglet **Code**.
+1. Ouvre l'app Claude sur ton ordinateur, onglet **Code**.
+   Sur Windows : installe d'abord Git (git-scm.com/download/win, tout par défaut) : Claude Code s'en sert pour lancer les outils.
 2. Colle cette phrase :
 
    > Installe Super Studio qui est ici : https://github.com/MrDreamax/superstudio
@@ -32,13 +33,14 @@ Règle de base : Claude prépare, toi tu décides. Rien n'est envoyé, publié o
 
 ## Pour Claude (installation)
 1. `git clone https://github.com/MrDreamax/superstudio ~/Documents/superstudio` (ou `git -C ~/Documents/superstudio pull` s'il existe déjà).
-2. `bash ~/Documents/superstudio/install.sh` (relançable : c'est aussi la mise à jour ; le profil du master prompt, le Brain perso, les réglages, la DA, les reels et les carrousels de la personne ne sont jamais écrasés, rien n'est supprimé chez elle, l'ancienne version est sauvegardée dans `~/.claude/backups/`).
+2. `bash ~/Documents/superstudio/install.sh` (Mac, ou Git Bash sous Windows ; relançable : c'est aussi la mise à jour ; le profil du master prompt, le Brain perso, les réglages, la DA, les reels et les carrousels de la personne ne sont jamais écrasés, rien n'est supprimé chez elle, l'ancienne version est sauvegardée dans `~/.claude/backups/`).
 3. Demande son prénom (bouton) et écris-le dans `~/Documents/SuperApps/config.json` → `"nom"`.
-4. Le Monteur appelle Claude tout seul : vérifie `claude auth status`. Pas connecté = double-clic sur `~/Documents/SuperApps/superda/connecter-claude.command`.
+4. Le Monteur appelle Claude tout seul : vérifie `claude auth status`. Pas connecté : Mac = double-clic sur `~/Documents/SuperApps/superda/connecter-claude.command` ; Windows = la personne tape `claude auth login` dans un terminal.
 5. Lance le skill `bienvenue` (~/.claude/skills/bienvenue/SKILL.md) : il remplit le profil et ouvre le guide à la fin.
 6. Ne mets jamais `"mode_essai": false` toi-même : c'est à la personne de le faire.
 7. Musiques : si install.sh affiche `MUSIQUES_MANQUANTES`, Bienvenue (étape 6 ter) demande le fichier et lance `bash ~/Documents/superstudio/ranger-musiques.command`. À tout moment : « Range mes musiques ».
-8. « Range ma clé ElevenLabs » : la clé est dans son presse-papier, lance `bash ~/Documents/superstudio/ranger-cle-elevenlabs.command` (jamais la clé dans le chat).
+8. « Range ma clé ElevenLabs » : la clé est dans son presse-papier, lance `bash ~/Documents/superstudio/ranger-cle-elevenlabs.command` (Mac : trousseau ; Windows : Gestionnaire d'identification ; jamais la clé dans le chat).
+9. **Windows** : install.sh affiche une ligne `MANQUE …` par outil absent (Python 3.12, Node, ffmpeg), avec sa commande `winget install …`. Montre-les à la personne, lance chaque commande après son OK (elle accepte la licence de l'éditeur), puis relance install.sh et `bash ~/.claude/skills/supermonteur/scripts/setup.sh` jusqu'à « SETUP OK ». Chrome (carrousels, PDF) : `winget install -e --id Google.Chrome`. La police Apple (SF Pro) n'existe pas sous Windows : le duo Apple prend une police proche.
 
 Ce qui est installé : `~/.claude/CLAUDE.md` (master prompt), `~/.claude/agents/` (15 agents), `~/.claude/skills/` (29 skills, dont 3 en coulisse), les moteurs du Monteur et du Carrousel dans `~/Documents/SuperApps/`, le Brain dans `~/Documents/Brain/`.
 

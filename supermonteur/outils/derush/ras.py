@@ -90,7 +90,7 @@ for i, (a, b) in enumerate(res):
     chain += f"[v{i}][a{i}]"
 f += chain + f"concat=n={len(res)}:v=1:a=1[vc][a];[vc]scale=out_range={rng},format=nv12[v]"   # comme derush.py : plage de couleurs gardée, nv12 pour la puce
 subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", f, "-map", "[v]", "-map", "[a]",
-                "-c:v", "h264_videotoolbox", "-q:v", "75", "-g", "60", "-color_range", rng,
+                *(["-c:v", "h264_videotoolbox"] if sys.platform == "darwin" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]), "-q:v", "75", "-g", "60", "-color_range", rng,
                 "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                 "-c:a", "aac", "-b:a", "192k", P("ras.mp4")], check=True)
 

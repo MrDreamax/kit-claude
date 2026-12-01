@@ -2,7 +2,9 @@
   python3 voix_clean.py entree.mp4 sortie.mp4 (vidéo copiée telle quelle, son remplacé)"""
 import os, subprocess, sys, tempfile, requests
 src, out = sys.argv[1], sys.argv[2]
-key = subprocess.run(["security", "find-generic-password", "-s", "elevenlabs-api-key", "-w"], capture_output=True, text=True).stdout.strip()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cle
+key = cle.lire()
 tmp = tempfile.mkdtemp()
 wav = os.path.join(tmp, "voix.wav")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", "44100", wav], check=True)

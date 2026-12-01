@@ -51,7 +51,7 @@ if sys.argv[1:2] == ["teaser"]:   # le meilleur moment en ouverture, coupe sèch
     fc = (f"[0:v]trim={deb:.4f}:{fin:.4f},setpts=PTS-STARTPTS[v1];[0:a]atrim={deb:.4f}:{fin:.4f},asetpts=PTS-STARTPTS[a1];"
           "[0:v]setpts=PTS-STARTPTS[v2];[0:a]asetpts=PTS-STARTPTS[a2];[v1][a1][v2][a2]concat=n=2:v=1:a=1[v][a]")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "sans-teaser.cut.mp4", "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-r", str(FPS),
-                    "-c:v", "h264_videotoolbox", "-b:v", "40M", "-c:a", "aac", "-b:a", "320k", "cut.mp4"], check=True)
+                    *(["-c:v", "h264_videotoolbox"] if sys.platform == "darwin" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]), "-b:v", "40M", "-c:a", "aac", "-b:a", "320k", "cut.mp4"], check=True)
     nw = [dict(x, start=x["start"] - deb, end=x["end"] - deb) for x in w[a:b + 1]] + [dict(x, start=x["start"] + D, end=x["end"] + D) for x in w]
     json.dump({"words": nw}, open("cut.words.json", "w"), ensure_ascii=False)
     json.dump([[0, D]] + seg, open("cut.segments.json", "w"))
@@ -163,7 +163,7 @@ n = len(BROLLS) + 1
 entrees += ["-f", "concat", "-safe", "0", "-i", "horizontal/calques.txt"]
 fc.append(f"{base}scale={IMG_H * W // H}:{IMG_H}:flags=lanczos,crop={CW}:{IMG_H},pad={CW}:{CH}:0:{IMG_Y}:black,setsar=1[cadre];[{n}:v]fps={FPS},format=rgba[o];[cadre][o]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[sortie]")
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y"] + entrees + ["-filter_complex", ";".join(fc), "-map", "[sortie]", "-an", "-r", str(FPS),
-    "-c:v", "h264_videotoolbox", "-profile:v", "high", "-b:v", "14M", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709",
+    *(["-c:v", "h264_videotoolbox"] if sys.platform == "darwin" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]), "-profile:v", "high", "-b:v", "14M", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709",
     "-color_trc", "bt709", "-t", f"{fin:.3f}", "horizontal/rendu.mp4"], check=True)
 
 # voix intacte, musique continue, départ sec + 6 dB pendant 2,5 s, basses allégées pour le téléphone

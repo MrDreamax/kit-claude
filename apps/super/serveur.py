@@ -430,7 +430,7 @@ class H(BaseHTTPRequestHandler):
         k = self.path.rsplit("/", 1)[-1]
         if not self.path.startswith("/api/rallumer/") or k not in OUTILS: self.vide_corps(); return self.envoyer(404, {"erreur": "introuvable"})
         dossier, port = OUTILS[k]
-        subprocess.run(["bash", os.path.join(APPS, dossier, "lancer.sh")], cwd=os.path.join(APPS, dossier), capture_output=True, timeout=60)
+        subprocess.run([shutil.which("bash") or "bash", os.path.join(APPS, dossier, "lancer.sh")], cwd=os.path.join(APPS, dossier), capture_output=True, timeout=60)
         self.envoyer(200, {"ok": repond(port)})
 
 

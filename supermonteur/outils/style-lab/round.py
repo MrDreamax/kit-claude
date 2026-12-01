@@ -23,8 +23,8 @@ import argparse, colorsys, concurrent.futures as cf, glob, json, os, re, shutil,
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(os.path.dirname(HERE))
 S = os.path.join(SKILL, "scripts")
-ENV = dict(os.environ, PATH=os.path.expanduser("~/.local/bin") + ":" + os.path.expanduser("~/.local/node/bin") + ":" + os.environ.get("PATH", ""))
-HF = ["npx", "--yes", "hyperframes@0.8.149"]
+ENV = dict(os.environ, PATH=os.pathsep.join([os.path.expanduser("~/.local/bin"), os.path.expanduser("~/.local/node/bin"), os.environ.get("PATH", "")]), PYTHONUTF8="1")
+HF = ["npx.cmd" if os.name == "nt" else "npx", "--yes", "hyperframes@0.8.149"]
 SCALES = json.load(open(os.path.join(SKILL, "fonts", "scales.json")))
 # police étroite = sous-titres qui paraissent petits à 52 px : on compense la taille (mesuré sur la planche)
 SCALES = {**SCALES, "BebasNeue-Regular.ttf": 1.35}
@@ -234,6 +234,7 @@ def build(a):
     # planches (contrôle avant publication + plan B en QCM) : 1 vignette par carte, carton complet (juste avant sa fin), lettre A-D
     t_mid = cfg["card"]["end"] - 0.35
     fnt = os.path.join(SKILL, "fonts", "Montserrat.ttf")
+    fnt = "'" + fnt.replace("\\", "/").replace(":", "\\:") + "'"   # Windows : 'C\:/...' (sinon « : » coupe le filtre)
     for s in sections:
         thumbs = []
         for j, c in enumerate(cc for cc in cards if cc["section"] == s["id"]):

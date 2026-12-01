@@ -103,6 +103,7 @@ def finish_round(a, out, cards, sections, num, title, notes):
            "notes": notes}
     json.dump({"round": rnd, "sections": sections, "cards": cards, "client": a.client}, open(os.path.join(out, "round.json"), "w"), ensure_ascii=False, indent=1)
     fnt = os.path.join(R.SKILL, "fonts", "Montserrat.ttf")
+    fnt = "'" + fnt.replace("\\", "/").replace(":", "\\:") + "'"   # Windows : 'C\:/...' (sinon « : » coupe le filtre)
     t = a.thumb_at if a.thumb_at is not None else (a.end - a.start) / 2
     for s in sections:
         thumbs = []

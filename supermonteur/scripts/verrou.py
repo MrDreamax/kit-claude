@@ -9,7 +9,22 @@ Mac endormi pendant un rendu = 2 h 49 d'attente pour 5 min de travail).
 - Durée réelle notée (~/.cache/supermonteur/durees.jsonl) et durée habituelle annoncée au départ.
 Tout couper : SUPERMONTEUR_VERROU=0 (la commande part directement, comme avant).
 """
-import fcntl, json, os, shutil, statistics, subprocess, sys, time
+import json, os, shutil, statistics, subprocess, sys, time
+try:
+    import fcntl
+except ImportError:   # Windows : même verrou avec msvcrt (1 octet en tête de fichier)
+    import msvcrt
+    class fcntl:
+        LOCK_EX, LOCK_NB = 2, 4
+        @staticmethod
+        def flock(f, op):
+            f.seek(0)
+            while True:
+                try:
+                    msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1); return
+                except OSError:
+                    if op & 4: raise BlockingIOError
+                    time.sleep(0.5)
 
 cmd = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 if not cmd: sys.exit("usage : verrou.py -- <commande>")
@@ -34,7 +49,8 @@ while True:
     try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); break
     except BlockingIOError:
         if not dit:
-            f.seek(0); qui = f.read().strip() or "?"
+            try: f.seek(0); qui = f.read().strip() or "?"
+            except OSError: qui = "?"   # Windows : fichier verrouillé illisible
             print(f"⏳ un autre montage tourne ({qui}) : j'attends mon tour (Mac 8 Go, 2 rendus ensemble = 2 fois plus lents)", flush=True); dit = True
         if time.time() - t0 > 900:
             print("⚠️ attente > 15 min : je pars quand même", flush=True); break

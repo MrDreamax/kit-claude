@@ -12,7 +12,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 S = os.path.dirname(os.path.abspath(__file__))
 # 14/11 (vitesse) : un seul rendu à la fois + Mac éveillé + durée notée = verrou.py (SUPERMONTEUR_VERROU=0 pour couper)
 if not os.environ.get("SUPERMONTEUR_VERROU_TENU") and os.environ.get("SUPERMONTEUR_VERROU") != "0":
-    os.execvp(sys.executable, [sys.executable, os.path.join(S, "verrou.py"), "--", sys.executable, os.path.abspath(__file__)] + sys.argv[1:])
+    _c = [sys.executable, os.path.join(S, "verrou.py"), "--", sys.executable, os.path.abspath(__file__)] + sys.argv[1:]
+    if os.name == "nt": sys.exit(subprocess.call(_c))   # Windows : execvp rend la main avant la fin, le code 2 serait perdu
+    os.execvp(sys.executable, _c)
 D = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "."); os.chdir(D)
 T0 = time.time()
 def etape(m): print(f"▶ {m}  ({time.time() - T0:.0f} s)", flush=True)
@@ -27,7 +29,7 @@ EN_TROP = [k for k in ("brolls", "bigwords", "numbers", "motions", "lists", "pro
            if plan.get(k)]
 if EN_TROP: stop(f"ce plan a {', '.join(EN_TROP)} : pas un montage express, lancer monte.sh", 2)
 W, H, FPS = 1080, 1920, 30
-os.environ["PATH"] = f"{os.path.expanduser('~/.local/bin')}:{os.path.expanduser('~/.local/node/bin')}:{os.environ['PATH']}"
+os.environ["PATH"] = os.pathsep.join([os.path.expanduser('~/.local/bin'), os.path.expanduser('~/.local/node/bin'), os.environ['PATH']])
 
 # même fin propre que monte.sh (coupes d'un ancien dérush qui finissaient après le rush), avant le Gardien
 r_ = subprocess.run(["python3", f"{S}/fin_propre.py", "plan.json"], capture_output=True, text=True)
@@ -218,7 +220,7 @@ R = f"renders/express_{time.strftime('%Y-%m-%d_%H-%M-%S')}.mp4"
 if run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", plan.get("cam", "clip.mp4"),
         "-f", "concat", "-safe", "0", "-i", "express/calques.txt",
         "-filter_complex", f"[1:v]fps={FPS},format=rgba[o];[0:v][o]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[v]",
-        "-map", "[v]", "-an", "-r", str(FPS), "-c:v", "h264_videotoolbox", "-profile:v", "high", "-b:v", "16M",
+        "-map", "[v]", "-an", "-r", str(FPS), *(["-c:v", "h264_videotoolbox"] if sys.platform == "darwin" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]), "-profile:v", "high", "-b:v", "16M",
         "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-t", f"{dur:.3f}", R],
        "render.log"): stop("rendu ffmpeg (voir render.log)")
 

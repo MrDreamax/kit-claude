@@ -125,7 +125,7 @@ def main():
     html = os.path.join(d, "cut-notes.html")
     shutil.copy(os.path.join(ICI, "cut-notes.html"), html)          # toujours la dernière page du skill
     rv = os.path.join(d, "review.mp4")
-    r = subprocess.run(["bash", os.path.join(ICI, "review_copy.sh"), v, rv], capture_output=True, text=True)
+    r = subprocess.run([shutil.which("bash") or "bash", os.path.join(ICI, "review_copy.sh"), v, rv], capture_output=True, text=True)
     if r.returncode not in (0, 2): sys.exit("Copie de revue ratée : " + (r.stderr or r.stdout)[-400:])
     _, taille, fps = r.stdout.split()[-3:]
     if r.returncode == 2:

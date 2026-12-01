@@ -27,7 +27,7 @@ for n, (a, b) in enumerate(keep):
     fc += f"[0:v]trim={a:.4f}:{b:.4f},setpts=PTS-STARTPTS[v{n}];[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS[a{n}];"
 fc += "".join(f"[v{n}][a{n}]" for n in range(len(keep))) + f"concat=n={len(keep)}:v=1:a=1[v][a]"
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "avant-retrait.cut.mp4", "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
-                "-r", "30", "-c:v", "h264_videotoolbox", "-b:v", "40M", "-c:a", "aac", "-b:a", "320k", "cut.mp4"], check=True)
+                "-r", "30", *(["-c:v", "h264_videotoolbox"] if sys.platform == "darwin" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]), "-b:v", "40M", "-c:a", "aac", "-b:a", "320k", "cut.mp4"], check=True)
 
 
 def shift(x):

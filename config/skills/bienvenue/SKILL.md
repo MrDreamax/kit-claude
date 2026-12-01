@@ -63,10 +63,10 @@ Dis en 1 ligne : « Tu crées du contenu : je règle tes skills contenu sur ta v
 
 ### 6 bis. La clé ElevenLabs (si « Créer du contenu » est coché)
 ElevenLabs = le site qui écrit tes sous-titres sans faute. L'offre Starter suffit. Sans clé, le Monteur dépanne avec un outil gratuit moins précis.
-Si `security find-generic-password -s elevenlabs-api-key -w` répond déjà une clé : saute cette étape. Sinon, une action à la fois :
+Si `python3 ~/.claude/skills/supermonteur/scripts/cle.py lire >/dev/null && echo oui` répond `oui` : saute cette étape. Sinon, une action à la fois :
 1. « Crée ton compte sur elevenlabs.io et prends l'offre **Starter** (environ 5 € par mois, largement assez pour tes vidéos ; si un jour il en manque, passe à Creator en un clic), puis ouvre ce lien : https://elevenlabs.io/app/developers/api-keys. Clique sur Create API Key, puis copie la clé. Écris "copié" quand c'est fait. » Bouton : Copié · Plus tard.
-2. À « copié » : range la clé toi-même depuis le presse-papier, sans jamais l'afficher ni la demander dans le chat : `CLE="$(pbpaste | tr -d '[:space:]')"; [ ${#CLE} -ge 20 ] && security add-generic-password -U -a "$USER" -s elevenlabs-api-key -w "$CLE" && printf '' | pbcopy && echo OK`. Si ça ne répond pas OK : « Le presse-papier ne contient pas la clé, recopie-la puis écris copié. »
-3. Vérifie avec `security find-generic-password -s elevenlabs-api-key -w >/dev/null && echo rangée`, puis dis en 1 ligne : « Clé rangée dans le trousseau de ton Mac, jamais dans un fichier. »
+2. À « copié » : range la clé toi-même depuis le presse-papier (Mac et Windows), sans jamais l'afficher ni la demander dans le chat : `bash ~/Documents/superstudio/ranger-cle-elevenlabs.command`. Si ça ne répond pas OK : « Le presse-papier ne contient pas la clé, recopie-la puis écris copié. »
+3. Dis en 1 ligne : « Clé rangée dans le coffre de ton ordinateur (trousseau du Mac ou Gestionnaire d'identification de Windows), jamais dans un fichier. »
 Plus tard : « Quand tu veux, écris : range ma clé ElevenLabs. » (même déroulé).
 
 ### 6 ter. Les musiques (toujours, même sans « Créer du contenu » : le Monteur en a besoin)

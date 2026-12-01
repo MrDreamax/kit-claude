@@ -139,7 +139,7 @@ f = "".join(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a}:{b},ase
 f += "".join(f"[v{i}][a{i}]" for i in range(len(garde))) + f"concat=n={len(garde)}:v=1:a=1[v][a]"
 tmp = P("clip.serre.mp4")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", clip, "-filter_complex", f, "-map", "[v]", "-map", "[a]",
-                "-c:v", "h264_videotoolbox", "-q:v", "75", "-g", "60", "-c:a", "aac", "-b:a", "192k", tmp], check=True)
+                *(["-c:v", "h264_videotoolbox"] if sys.platform == "darwin" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]), "-q:v", "75", "-g", "60", "-c:a", "aac", "-b:a", "192k", tmp], check=True)
 
 def recale(t):
     d = 0.0

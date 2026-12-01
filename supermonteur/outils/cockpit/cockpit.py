@@ -984,10 +984,18 @@ def plan_final(h=None, st=None, m="choisie"):
 
 # ---------- v2 : l'Export fabrique les 6 contenus, un par un (Mac 8 Go), puis la demande de programmation ----------
 HOME = os.path.expanduser("~")
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = next((c for c in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", os.path.join(os.environ.get("LOCALAPPDATA", ""), "Google/Chrome/Application/chrome.exe")) if os.path.isfile(c)), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 CARROUSEL = os.path.join(HOME, ".claude", "skills", "carrousel", "scripts", "carrousel.py")
 OPEN_CARRUSEL = os.path.join(HOME, "open-carrusel")
-ENV = dict(os.environ, PATH=f"{HOME}/.local/bin:{HOME}/.local/node/bin:" + os.environ.get("PATH", ""))
+def pid_vivant(pid):
+    """Comme os.kill(pid, 0) : OSError si le processus n'existe plus. Sous Windows, os.kill(pid, 0) envoie un Ctrl+C."""
+    if os.name != "nt":
+        os.kill(pid, 0); return
+    if pid <= 0 or f" {pid} " not in subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout:
+        raise OSError("processus absent")
+
+
+ENV = dict(os.environ, PATH=os.pathsep.join([f"{HOME}/.local/bin", f"{HOME}/.local/node/bin", os.environ.get("PATH", "")]), PYTHONUTF8="1")
 RESEAUX = {"instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube Shorts", "facebook": "Facebook"}
 ORDRE = ["story", "carrousel", "reel"]   # les images d'abord (rapides), puis les vidéos (~2 min chacune), puis les essais
 
@@ -1019,7 +1027,7 @@ def video(d, plan, nom):
         json.dump(plan, open(os.path.join(d, "plan.json"), "w"), ensure_ascii=False, indent=1)
         if plan.get("bigwords") and not commande(["python3", os.path.join(S, "matte.py"), "plan.json"], f"matte-{nom}.log", d):
             return False
-        ok = commande(["bash", os.path.join(S, "monte.sh"), d], f"fabrication-{nom}.log", d)
+        ok = commande([shutil.which("bash") or "bash", os.path.join(S, "monte.sh"), d], f"fabrication-{nom}.log", d)
         if not (ok and os.path.exists(os.path.join(d, "final.mp4")) and gardien_ok(d)):
             stop = [x for x in JOB["lignes"] if "⛔" in x or "❌" in x]
             t["detail"] = stop[-1] if stop else "le Gardien bloque"
@@ -1230,8 +1238,8 @@ def fab_carrousel():
         if lance:   # ouvert pour l'occasion : refermé (Mac 8 Go, les rendus vidéo arrivent)
             try:
                 os.killpg(lance.pid, signal.SIGTERM)
-            except ProcessLookupError:
-                pass
+            except (ProcessLookupError, AttributeError):   # Windows : pas de groupe de processus
+                lance.terminate()
     pngs = [os.path.join(d, f"slide-{i}.png") for i in range(1, len(slides) + 1)]
     ok = all(os.path.exists(p) and taille_image(p) == (1080, 1440) for p in pngs)
     t["detail"] = f"{len(slides)} slides 1080x1440" if ok else "slides manquantes ou de travers"
@@ -1364,7 +1372,7 @@ def apercu_rush():
     verrou = out + ".pid"
     try:
         while True:   # un autre aperçu tourne : on attend sa fin au lieu d'en lancer un 2e
-            os.kill(int(open(verrou).read()), 0)
+            pid_vivant(int(open(verrou).read()))
             time.sleep(2)
     except (OSError, ValueError):
         pass

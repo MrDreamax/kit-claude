@@ -684,7 +684,7 @@ for k, (a, b) in enumerate(BLOCS):
 FC.append("".join(f"[v{k}][a{k}]" for k in range(len(BLOCS))) + f"concat=n={len(BLOCS)}:v=1:a=1[vc][ac]")
 FC.append(f"[vc]null{VPOST},scale=out_range={RNG},format=nv12[vo]")
 subprocess.check_call(["ffmpeg", "-y", "-v", "error", *ENTREES, "-filter_complex", ";".join(FC), "-map", "[vo]", "-map", "[ac]",
-    "-c:v", "h264_videotoolbox", "-q:v", "75", "-g", "60", "-color_range", RNG, *BT709, "-c:a", "aac", "-b:a", "192k", out])
+    *(["-c:v", "h264_videotoolbox"] if sys.platform == "darwin" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]), "-q:v", "75", "-g", "60", "-color_range", RNG, *BT709, "-c:a", "aac", "-b:a", "192k", out])
 json.dump(segs, open(out.rsplit(".", 1)[0] + ".segments.json", "w"))
 # pour le Gardien (« Pas de mot coupé ») : chaque endroit du RUSH où la voix s'arrête ou est baissée.
 PAUSES_PHRASE, _off = [], 0.0   # blancs de milieu de phrase gardés à l'image (temps du montage), le Gardien les signale sans bloquer

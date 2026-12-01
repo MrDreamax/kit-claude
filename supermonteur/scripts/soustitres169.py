@@ -140,7 +140,7 @@ if trop_large: sys.exit(f"sous-titre plus large que l'image : {trop_large}")
 
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", cam, "-f", "concat", "-safe", "0", "-i", "st/calques.txt",
     "-filter_complex", f"[1:v]fps={FPS},format=rgba[o];[0:v][o]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[sortie]", "-map", "[sortie]", "-an", "-r", str(FPS),
-    "-c:v", "h264_videotoolbox", "-profile:v", "high", "-b:v", "14M", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709",
+    *(["-c:v", "h264_videotoolbox"] if sys.platform == "darwin" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]), "-profile:v", "high", "-b:v", "14M", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709",
     "-color_trc", "bt709", "-t", f"{fin:.3f}", "st/rendu.mp4"], check=True)
 mix = ["python3", os.path.join(S, "mix_youtube.py"), "st/rendu.mp4", cam, "final.tmp.mp4"]
 mu = plan.get("music") or {}

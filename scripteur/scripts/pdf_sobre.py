@@ -4,7 +4,7 @@ Usage : python3 pdf_sobre.py <scripts.json> <dossier_de_sortie>
 scripts.json : {"titre": "Scripts de la semaine", "sous_titre": "Tournage jeudi",
                 "scripts": [{"titre": "...", "texte": ["paragraphe 1", "paragraphe 2"]}]}
 """
-import html, json, pathlib, re, subprocess, sys
+import html, json, os, pathlib, re, subprocess, sys
 
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
@@ -34,7 +34,7 @@ body = f'<h1>{fr(titre)}</h1><div class="date">{fr(d.get("sous_titre", ""))}</di
 page = out / "scripts.html"
 page.write_text(f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{fr(titre)}</title>{FONTS}<style>{STYLE}</style></head><body>{body}</body></html>', encoding="utf-8")
 pdf = out / (re.sub(r"[^\w-]+", "-", titre).strip("-") + ".pdf")
-subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless=new", "--use-mock-keychain",
+subprocess.run([next((c for c in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", os.path.join(os.environ.get("LOCALAPPDATA", ""), "Google/Chrome/Application/chrome.exe")) if os.path.isfile(c)), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"), "--headless=new", "--use-mock-keychain",
                 "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=4000", f"--print-to-pdf={pdf}", page.as_uri()],
                capture_output=True)
 print(pdf if pdf.exists() else "ERREUR : PDF non créé")

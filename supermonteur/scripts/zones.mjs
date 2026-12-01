@@ -10,12 +10,12 @@ import { join, extname } from "node:path";
 import { createRequire } from "node:module";
 import { readdirSync } from "node:fs";
 import { homedir } from "node:os";
-const NPX = join(homedir(), ".npm", "_npx"), CH = [join(homedir(), ".cache", "hyperframes", "chrome", "chrome-headless-shell"), join(homedir(), ".cache", "puppeteer", "chrome-headless-shell")];   // 0.8 range Chrome dans ~/.cache/hyperframes, 0.6 dans ~/.cache/puppeteer
+const NPX = [join(homedir(), ".npm", "_npx"), join(process.env.LOCALAPPDATA || homedir(), "npm-cache", "_npx")].find(existsSync) || join(homedir(), ".npm", "_npx"), CH = [join(homedir(), ".cache", "hyperframes", "chrome", "chrome-headless-shell"), join(homedir(), ".cache", "puppeteer", "chrome-headless-shell")];   // 0.8 range Chrome dans ~/.cache/hyperframes, 0.6 dans ~/.cache/puppeteer
 const mod = existsSync(NPX) && readdirSync(NPX).map(d => join(NPX, d, "node_modules")).find(d => existsSync(join(d, "hyperframes")) && existsSync(join(d, "puppeteer-core")));
 if (!mod) { console.log("puppeteer-core introuvable : lancer une fois « npx --yes hyperframes@0.8.149 snapshot » puis recommencer"); process.exit(1); }
 const require = createRequire(mod + "/");
 const puppeteer = require("puppeteer-core");
-const chrome = CH.filter(existsSync).flatMap(c => readdirSync(c).sort().reverse().map(v => join(c, v))).flatMap(v => readdirSync(v).map(x => join(v, x, "chrome-headless-shell"))).find(existsSync);
+const chrome = CH.filter(existsSync).flatMap(c => readdirSync(c).sort().reverse().map(v => join(c, v))).flatMap(v => readdirSync(v).map(x => join(v, x, "chrome-headless-shell" + (process.platform === "win32" ? ".exe" : "")))).find(existsSync);
 if (!chrome) { console.log("chrome-headless-shell introuvable (~/.cache/hyperframes ou ~/.cache/puppeteer)"); process.exit(1); }
 
 const dir = process.argv[2], step = +(process.argv[3] || 0.25);

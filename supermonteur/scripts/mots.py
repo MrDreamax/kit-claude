@@ -9,6 +9,7 @@ ou toute autre erreur -> : le montage S'ARRÊTE (SansElevenLabs) ; Whisper seule
 """
 import os, subprocess, sys, tempfile, time
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # cle.py
 
 
 def _extrait(src, debut, fin):
@@ -20,8 +21,7 @@ def _extrait(src, debut, fin):
 
 def elevenlabs(src, debut=None, fin=None, langue="fr", infos=None):
     """infos = dict rempli avec la langue détectée (« langue » en 2 lettres), utile quand langue=None (SuperVeille)."""
-    key = subprocess.run(["security", "find-generic-password", "-s", "elevenlabs-api-key", "-w"],
-                         capture_output=True, text=True).stdout.strip()
+    key = __import__("cle").lire()
     if not key:
         raise RuntimeError("pas de clé dans le trousseau")
     import requests
@@ -82,8 +82,7 @@ def _alerter(e):
     a = {"raison": raison, "depuis": vieux.get("depuis") or time.strftime("%d/%m à %Hh%M"), "detail": texte[:200],
          "sonne": vieux.get("sonne", 0)}
     if time.time() - a["sonne"] > 3 * 3600:
-        topic = subprocess.run(["security", "find-generic-password", "-s", "ntfy-topic", "-w"],
-                               capture_output=True, text=True).stdout.strip()
+        topic = __import__("cle").lire("ntfy-topic")
         if topic:
             r = subprocess.run(["curl", "-s", "-m", "10", "-o", "/dev/null", "-w", "%{http_code}",
                                 "-H", "Title: ElevenLabs : " + raison, "-H", "Tags: warning", "-H", "Priority: high",

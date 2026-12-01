@@ -452,7 +452,7 @@ def relancer(zone):
     for pid in pids:
         subprocess.run(["kill", pid])
     time.sleep(1)
-    subprocess.Popen(["bash", os.path.join(APPS, zone, "lancer.sh")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    subprocess.Popen([shutil.which("bash") or "bash", os.path.join(APPS, zone, "lancer.sh")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                      start_new_session=True)
 
 

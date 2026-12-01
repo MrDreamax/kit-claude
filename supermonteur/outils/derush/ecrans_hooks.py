@@ -88,7 +88,7 @@ for k in range(L):
     chain += f"[e{k}][s{k}][v{k}][a{k}]"
 f += chain + f"concat=n={2 * L}:v=1:a=1[vc][a];[vc]scale=out_range={'pc' if RNG == 'pc' else 'tv'},format=nv12[v]"
 subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", f, "-map", "[v]", "-map", "[a]",
-                "-c:v", "h264_videotoolbox", "-q:v", "75", "-g", "60", "-color_range", RNG,
+                *(["-c:v", "h264_videotoolbox"] if sys.platform == "darwin" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]), "-q:v", "75", "-g", "60", "-color_range", RNG,
                 "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                 "-c:a", "aac", "-b:a", "192k", out], check=True)
 

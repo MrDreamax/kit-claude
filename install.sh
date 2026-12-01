@@ -11,9 +11,49 @@
 #   - publieur : config.json, retours-client.md · carrousel : retours-client.md
 #   - applis : config.json, superda/da.json + img/ + historique/, reels/, projets/, journaux
 #   - ~/Documents/Montage et ~/Documents/Contenu
-# Rien n'est supprimé chez la personne : un outil d'une ancienne version reste là. Tout fichier remplacé est
+# Mac et Windows (Git Bash, celui de Claude Code). Rien n'est supprimé chez la personne : un outil d'une ancienne version reste là. Tout fichier remplacé est
 # d'abord sauvegardé dans ~/.claude/backups/superstudio-<date>/.
 set -euo pipefail
+
+# ---------- Mac ou Windows ----------
+# Windows : Claude Code passe par Git Bash (livré avec Git for Windows). Ce qui n'existe que sur Mac est remplacé ici.
+WIN=0; case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) WIN=1 ;; esac
+ICI0="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ $WIN = 1 ]]; then
+  # outils tout juste installés (winget) : le PATH de Windows est relu sans rouvrir Claude
+  WP="$(powershell.exe -NoProfile -Command "[Environment]::GetEnvironmentVariable('Path','User')+';'+[Environment]::GetEnvironmentVariable('Path','Machine')" 2>/dev/null | tr -d '\r')"
+  [[ -n "$WP" ]] && export PATH="$PATH:$(cygpath -u -p "$WP")"
+  # python3 : sous Windows Python s'appelle « python » ou « py », le Monteur appelle « python3 » partout
+  if ! python3 -c "import sys" >/dev/null 2>&1; then
+    PYEXE="$( { py -3 -c "import sys;print(sys.executable)" || python -c "import sys;print(sys.executable)"; } 2>/dev/null | tr -d '\r' | head -1)"
+    if [[ -n "$PYEXE" && -f "$PYEXE" ]]; then
+      PYDIR="$(dirname "$(cygpath -u "$PYEXE")")"
+      [[ -f "$PYDIR/python3.exe" ]] || cp "$PYDIR/python.exe" "$PYDIR/python3.exe" 2>/dev/null || true   # Python « pour tous » : pas le droit, le .bashrc suffit
+      export PATH="$PYDIR:$PYDIR/Scripts:$PATH"
+    fi
+  fi
+  if ! python3 -c "import sys" >/dev/null 2>&1; then
+    echo "MANQUE python : installe Python 3.12 avec « winget install -e --id Python.Python.3.12 », puis relance install.sh"; exit 1
+  fi
+  PYDIR="$(dirname "$(cygpath -u "$(python3 -c 'import sys;print(sys.executable)' | tr -d '\r')")")"
+  # chaque commande de Claude retrouve python3 et les outils : ligne ajoutée (une seule fois) au ~/.bashrc de Git Bash
+  touch "$HOME/.bashrc"; { grep -v '# Super Studio$' "$HOME/.bashrc" || true; echo "export PATH=\"$PYDIR:$PYDIR/Scripts:\$HOME/.local/bin:\$PATH\"  # Super Studio"; } > "$HOME/.bashrc.tmp" && mv "$HOME/.bashrc.tmp" "$HOME/.bashrc"
+  # Python lit et écrit en UTF-8 (sinon les accents des réglages cassent sous Windows) : pour Git Bash ET pour Windows
+  export PYTHONUTF8=1; grep -q "PYTHONUTF8" "$HOME/.bashrc" || echo "export PYTHONUTF8=1  # Super Studio UTF-8" >> "$HOME/.bashrc"
+  setx PYTHONUTF8 1 >/dev/null 2>&1 || true
+  [[ -f "$HOME/.bash_profile" ]] || echo 'test -f ~/.bashrc && . ~/.bashrc' > "$HOME/.bash_profile"
+  PYV="$(python3 -c 'import sys;print(sys.version_info[1])' | tr -d '\r')"
+  [[ "$PYV" -le 12 ]] || echo "Attention : Python 3.$PYV. Le détourage du Monteur (mediapipe) veut Python 3.12 : winget install -e --id Python.Python.3.12"
+fi
+# copie de dossiers : rsync sur Mac, outils/copie.py (mêmes règles) sous Windows où rsync n'existe pas
+copie() {
+  if command -v rsync >/dev/null 2>&1; then rsync "$@"; return; fi
+  # Git Bash change « /superda/da.json » en « C:/Program Files/Git/superda/da.json » : motifs collés à --exclude= et protégés
+  local a=(); while (($#)); do if [[ "$1" == --exclude ]]; then a+=("--exclude=$2"); shift 2; else a+=("$1"); shift; fi; done
+  MSYS2_ARG_CONV_EXCL="--exclude=" python3 "$ICI0/outils/copie.py" "${a[@]}"
+}
+HW="$HOME"; [[ $WIN = 1 ]] && HW="$(cygpath -m "$HOME")"   # chemin lisible par Python sous Windows (C:/Users/...)
+PY=python3; [[ $WIN = 0 && -x /usr/bin/python3 ]] && PY=/usr/bin/python3
 
 ICI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CL="$HOME/.claude"
@@ -59,7 +99,7 @@ n=0
 for s in "$ICI"/config/skills/*/; do
   name="$(basename "$s")"; d="$CL/skills/$name"
   if [[ -d "$d" ]] && ! diff -rq "$s" "$d" >/dev/null 2>&1; then backup "$d"; fi
-  mkdir -p "$d"; rsync -a --exclude config.json --exclude retours-client.md "$s" "$d/"; n=$((n + 1))
+  mkdir -p "$d"; copie -a --exclude config.json --exclude retours-client.md "$s" "$d/"; n=$((n + 1))
 done
 echo "$n skills installés."
 
@@ -67,7 +107,7 @@ echo "$n skills installés."
 # Fichiers du kit mis à jour ; un fichier qui change est d'abord sauvegardé ; les fichiers ajoutés par la personne restent.
 for dir in 02-Formations 03-Livres 08-Conseillers _outils 09-SOP _a-trier; do
   [[ -d "$ICI/Brain/$dir" ]] || continue; mkdir -p "$BR/$dir"
-  rsync -a -b --backup-dir="$BK/Documents/Brain/$dir" "$ICI/Brain/$dir/" "$BR/$dir/"
+  copie -a -b --backup-dir="$BK/Documents/Brain/$dir" "$ICI/Brain/$dir/" "$BR/$dir/"
 done
 if [[ -d "$BK/Documents/Brain" ]]; then
   n=$(find "$BK/Documents/Brain" -type f | wc -l | tr -d ' ')
@@ -97,19 +137,18 @@ MONT="$HOME/Documents/Montage"
 TS="$(date +%Y%m%d-%H%M%S)"
 
 [[ -d "$SRC" ]] || { echo "Dossier supermonteur introuvable à côté de install.sh"; exit 1; }
-[[ "$(uname)" == "Darwin" ]] || echo "Attention : testé sur Mac seulement."
 
 [[ -d "$DEST" ]] && backup "$DEST"
 mkdir -p "$DEST"
 # moteur remplacé ; fichiers du client protégés (exclus = ni copiés ni supprimés)
-rsync -a \
+copie -a \
   --exclude config.json --exclude retours-client.md --exclude broll_exclus.txt \
   --exclude 'da/*.json' --exclude ref/ \
   "$SRC/" "$DEST/"
 cp "$SRC/da/exemple.json" "$DEST/da/exemple.json"
 
 if [[ ! -f "$DEST/config.json" ]]; then
-  sed "s#~/#$HOME/#g" "$SRC/config.exemple.json" > "$DEST/config.json"
+  sed "s#~/#$HW/#g" "$SRC/config.exemple.json" > "$DEST/config.json"
   echo "Réglages créés : $DEST/config.json"
 fi
 [[ -f "$DEST/retours-client.md" ]] || printf '# Mes retours (lus AVANT chaque montage, passent avant tout le reste)\nFormat : JJ/MM/AAAA · reel · ce qui n%sallait pas → règle\n\n' "'" > "$DEST/retours-client.md"
@@ -122,7 +161,7 @@ if [[ -d "$PSRC" ]]; then
     backup "$PDEST"
   fi
   mkdir -p "$PDEST"
-  rsync -a --exclude config.json --exclude retours-client.md "$PSRC/" "$PDEST/"
+  copie -a --exclude config.json --exclude retours-client.md "$PSRC/" "$PDEST/"
   # réglages du Publieur créés une fois (avant : jamais créés, « Réglages introuvables »), reels lus dans le Monteur
   if [[ ! -f "$PDEST/config.json" ]]; then
     sed 's#"montages": "~/Documents/Montage/LIVRES"#"montages": "~/Documents/SuperApps/supermonteur/reels"#' "$PDEST/config.exemple-client.json" > "$PDEST/config.json"
@@ -137,15 +176,15 @@ if [[ -d "$CSRC" ]]; then
     backup "$CDEST"
   fi
   mkdir -p "$CDEST"
-  rsync -a --exclude retours-client.md --exclude __pycache__ "$CSRC/" "$CDEST/"
+  copie -a --exclude retours-client.md --exclude __pycache__ "$CSRC/" "$CDEST/"
   [[ -f "$CDEST/retours-client.md" ]] || printf '# Mes retours sur les carrousels (lus AVANT chaque carrousel)\nFormat : JJ/MM/AAAA · carrousel · ce qui n%sallait pas → règle\n\n' "'" > "$CDEST/retours-client.md"
 fi
 
 # Moteurs du Monteur et du Carrousel : le code est mis à jour (sauvegardé avant), rien de la personne n'est touché ni supprimé
 if [[ -d "$ASRC" ]]; then
-  if [[ -d "$ADEST" ]]; then mkdir -p "$BK/Documents/SuperApps"; rsync -a --exclude reels/ --exclude projets/ --exclude '*.log' "$ADEST/" "$BK/Documents/SuperApps/"; fi
+  if [[ -d "$ADEST" ]]; then mkdir -p "$BK/Documents/SuperApps"; copie -a --exclude reels/ --exclude projets/ --exclude '*.log' "$ADEST/" "$BK/Documents/SuperApps/"; fi
   mkdir -p "$ADEST"
-  rsync -a \
+  copie -a \
     --exclude config.json --exclude /superda/da.json --exclude /superda/img/ --exclude /superda/historique/ --exclude /superda/inspiration/ \
     --exclude demandes.jsonl --exclude /supermonteur/reels/ --exclude /supercarrousel/projets/ \
     --exclude '*.log' --exclude a-corriger.json --exclude feedback-retours.md --exclude .rendu.lock --exclude _outils/ \
@@ -192,7 +231,7 @@ fi
 # Scripteur : remplacé à chaque mise à jour (plus d'appli Super, rien n'est supprimé chez la personne)
 for s in scripteur; do
   [[ -d "$HOME/.claude/skills/$s" ]] && backup "$HOME/.claude/skills/$s"
-  if [[ -d "$(dirname "$SRC")/$s" ]]; then mkdir -p "$HOME/.claude/skills/$s"; rsync -a --exclude config.json --exclude retours-client.md "$(dirname "$SRC")/$s/" "$HOME/.claude/skills/$s/"; fi
+  if [[ -d "$(dirname "$SRC")/$s" ]]; then mkdir -p "$HOME/.claude/skills/$s"; copie -a --exclude config.json --exclude retours-client.md "$(dirname "$SRC")/$s/" "$HOME/.claude/skills/$s/"; fi
 done
 
 bash "$DEST/scripts/setup.sh"
@@ -200,17 +239,18 @@ bash "$DEST/scripts/setup.sh"
 if [[ -f /System/Library/Fonts/SFNS.ttf ]]; then
   for f in "$DEST/fonts" "$ADEST/superda/fonts"; do [[ -d "$f" ]] && cp /System/Library/Fonts/SFNS.ttf "$f/SF-Pro.ttf"; done
 else
-  echo "Attention : SF Pro introuvable sur ce Mac, le duo Apple utilisera une autre police."
+  echo "SF Pro (police Apple) absente de cet ordinateur : le duo Apple utilisera une autre police."
 fi
 # Le Scripteur : yt-dlp (récupère une vidéo depuis un lien pour la transcrire)
 mkdir -p "$HOME/.local/bin"
-[[ -x "$HOME/.local/bin/yt-dlp" ]] || curl -fsSL https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos -o "$HOME/.local/bin/yt-dlp" && chmod +x "$HOME/.local/bin/yt-dlp" || echo "Attention : yt-dlp pas installé (liens de vidéos pour Le Scripteur)."
-/usr/bin/python3 -c "import yt_dlp" 2>/dev/null || /usr/bin/python3 -m pip install --user -q yt-dlp || echo "Attention : module yt-dlp pas installé (Le Scripteur)."
+YTD=yt-dlp; YTU=yt-dlp_macos; [[ $WIN = 1 ]] && { YTD=yt-dlp.exe; YTU=yt-dlp.exe; }
+[[ -x "$HOME/.local/bin/$YTD" ]] || curl -fsSL "https://github.com/yt-dlp/yt-dlp/releases/latest/download/$YTU" -o "$HOME/.local/bin/$YTD" && chmod +x "$HOME/.local/bin/$YTD" || echo "Attention : yt-dlp pas installé (liens de vidéos pour Le Scripteur)."
+$PY -c "import yt_dlp" 2>/dev/null || $PY -m pip install --user -q yt-dlp || echo "Attention : module yt-dlp pas installé (Le Scripteur)."
 # modules en plus pour les carrousels (lecture d'un reel, détourage)
 python3 -c "import scipy, cv2" 2>/dev/null || python3 -m pip install --user -q scipy opencv-python-headless || echo "Attention : scipy / opencv pas installés (carrousels depuis un reel)."
 # 1.7 (juge 1.6 : 1er démarrage du Carrousel = 188 s) : le tout 1er chargement de ces modules est long, on le fait ici
 echo "Préparation du Carrousel (jusqu'à 3 min la première fois)…"
-/usr/bin/python3 -c "import numpy, scipy.ndimage, PIL" 2>/dev/null || true
+$PY -c "import numpy, scipy.ndimage, PIL" 2>/dev/null || true
 # Les 100 musiques : zip ou dossier « musique » trouvé dans Téléchargements / Bureau (sinon Claude le demande pendant Bienvenue)
 mkdir -p "$HOME/Documents/Montage/MUSIQUE"
 if [[ -z "$(find "$HOME/Documents/Montage/MUSIQUE" -iname '*.mp3' -print -quit 2>/dev/null)" ]]; then
@@ -220,9 +260,11 @@ if [[ -z "$(find "$HOME/Documents/Montage/MUSIQUE" -iname '*.mp3' -print -quit 2
 fi
 if [[ -n "$(find "$HOME/Documents/Montage/MUSIQUE" -iname '*.mp3' -print -quit 2>/dev/null)" ]]; then echo "Musiques prêtes dans Documents/Montage/MUSIQUE."
 else echo "MUSIQUES_MANQUANTES : Claude va te demander le fichier des musiques (lien reçu à part)."; fi
-# ElevenLabs obligatoire (transcription des rushs)
-security find-generic-password -s elevenlabs-api-key -w >/dev/null 2>&1 || echo "Clé ElevenLabs (sous-titres sans faute) : Claude te guide pendant « Bienvenue », ou écris « Range ma clé ElevenLabs »."
+# ElevenLabs obligatoire (transcription des rushs). Clé : trousseau du Mac ou Gestionnaire d'identification de Windows (keyring)
+[[ $WIN = 1 ]] && { python3 -c "import keyring" 2>/dev/null || python3 -m pip install --user -q keyring || echo "Attention : module keyring pas installé (clé ElevenLabs)."; }
+$PY "$DEST/scripts/cle.py" lire >/dev/null 2>&1 || echo "Clé ElevenLabs (sous-titres sans faute) : Claude te guide pendant « Bienvenue », ou écris « Range ma clé ElevenLabs »."
 echo "Super Studio installé (version $(cat "$ICI/VERSION"))."
 [[ -d "$BK" ]] && echo "Sauvegarde des anciens fichiers : $BK"
 echo "Publication en mode essai : rien ne part tant que tu ne l'actives pas."
+[[ $WIN = 1 ]] && echo "REDEMARRER_CLAUDE : sous Windows, ferme complètement l'app Claude et rouvre-la (Python et les accents sont pris en compte au démarrage), puis écris « Bienvenue »."
 B="$(dirname "$SRC")/BIENVENUE.md"; [[ -f "$B" ]] && { echo; cat "$B"; }

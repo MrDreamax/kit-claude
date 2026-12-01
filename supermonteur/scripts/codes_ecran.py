@@ -13,7 +13,7 @@ HLT = (0, 23, 42)
 BAND = 560            # bas du bandeau au-dessus de la tête (tête de l’utilisateur à ~560 px)
 X0 = 70
 XF = 65   # plein écran : 30 px par lettre comme la réf (mesuré), marge = zone Insta
-MONO = "/System/Library/Fonts/SFNSMono.ttf"
+MONO = next((f for f in ("/System/Library/Fonts/SFNSMono.ttf", "C:/Windows/Fonts/consola.ttf") if os.path.isfile(f)), "/System/Library/Fonts/SFNSMono.ttf")
 OUTFIT = os.path.expanduser("~/.claude/skills/supermonteur/fonts/Outfit.ttf")
 INSTA = sys.argv[2]
 

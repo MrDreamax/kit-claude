@@ -44,7 +44,7 @@ import subprocess
 RNG = "pc" if subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_range",
                               "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip() == "pc" else "tv"
 cmd = ["ffmpeg", "-y", "-v", "error", "-i", src, "-vf", c["vf"] + f",scale=out_range={RNG},format=nv12",
-       "-c:v", "h264_videotoolbox", "-q:v", "75", "-g", "60", "-color_range", RNG, *BT709, "-c:a", "aac", "-b:a", "192k", "clip.mp4"]
+       *(["-c:v", "h264_videotoolbox"] if sys.platform == "darwin" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]), "-q:v", "75", "-g", "60", "-color_range", RNG, *BT709, "-c:a", "aac", "-b:a", "192k", "clip.mp4"]
 if "--apply" in sys.argv:
     import subprocess
     subprocess.check_call(cmd); print("-> clip.mp4")

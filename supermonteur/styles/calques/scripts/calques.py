@@ -34,7 +34,7 @@ _F, _S = {}, {}
 def font(name, size, wght=None, wdth=None):
     k = (name, size, wght, wdth)
     if k not in _F:
-        p = name if name.startswith("/") else os.path.join(FONTS, name)
+        p = name if os.path.isabs(name) else os.path.join(FONTS, name)
         f = ImageFont.truetype(p, int(size))
         try:
             vals = []
@@ -427,7 +427,7 @@ def st_tracking(c):
         for ex in (hx - 0.17 * sz, hx + 0.17 * sz):
             ey = fy - 0.04 * sz
             d.line([(ex - 14, ey), (ex + 14, ey)], fill=jaune, width=4); d.line([(ex, ey - 14), (ex, ey + 14)], fill=jaune, width=4)
-        mono = font("/System/Library/Fonts/Menlo.ttc", 27)
+        mono = font(next((f for f in ("/System/Library/Fonts/Menlo.ttc", "C:/Windows/Fonts/consola.ttf") if os.path.isfile(f)), "/System/Library/Fonts/Menlo.ttc"), 27)
         # le HUD va du côté où il n'y a pas de silhouette (texte sombre illisible sur le noir)
         def noir(xa, xb):
             xa, xb = int(max(0, xa)), int(min(W, xb))
@@ -958,7 +958,7 @@ def st_tracking2(c):
         k = sz * 0.22
         for (ax, ay, sx, sy) in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
             d.line([(ax, ay + sy * k), (ax, ay), (ax + sx * k, ay)], fill=col, width=6)
-        mono = font("/System/Library/Fonts/Menlo.ttc", 27)
+        mono = font(next((f for f in ("/System/Library/Fonts/Menlo.ttc", "C:/Windows/Fonts/consola.ttf") if os.path.isfile(f)), "/System/Library/Fonts/Menlo.ttc"), 27)
         if phase == 1:
             d.text((x1 + 10, y0 - 6), "VISAGE", font=mono, fill=jaune, stroke_width=3, stroke_fill=(0, 0, 0, 160))
             return

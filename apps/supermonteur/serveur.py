@@ -125,9 +125,17 @@ VERROU_LAB = threading.Lock()
 LAB_PID = "_derushlab.pid"
 
 
+def pid_vivant(pid):
+    """Comme os.kill(pid, 0) : OSError si le processus n'existe plus. Sous Windows, os.kill(pid, 0) envoie un Ctrl+C."""
+    if os.name != "nt":
+        os.kill(pid, 0); return
+    if pid <= 0 or f" {pid} " not in subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout:
+        raise OSError("processus absent")
+
+
 def lab_vivant(pid, port):
     try:
-        os.kill(pid, 0)
+        pid_vivant(pid)
         urllib.request.urlopen(f"http://127.0.0.1:{port}/api/etat", timeout=2)
         return True
     except Exception:
@@ -288,7 +296,7 @@ def mesure_titre(d, taille=None):
     try:
         os.makedirs(tmp, exist_ok=True)
         ecrire(os.path.join(d, "_taille.plan.json"), {**plan, "title": T, "brolls": [], "inserts": []})
-        env = dict(os.environ, PATH=os.path.expanduser("~/.local/bin") + ":" + os.path.expanduser("~/.local/node/bin") + ":" + os.environ.get("PATH", ""))
+        env = dict(os.environ, PATH=os.pathsep.join([os.path.expanduser("~/.local/bin"), os.path.expanduser("~/.local/node/bin"), os.environ.get("PATH", "")]), PYTHONUTF8="1")
         subprocess.run(["node", os.path.expanduser("~/.claude/skills/supermonteur/scripts/build.mjs"), "--plan", "_taille.plan.json",
                         "--out", os.path.join(tmp, "index.html")], cwd=d, env=env, capture_output=True, text=True, timeout=60)
         page = open(os.path.join(tmp, "index.html"), encoding="utf-8").read()
@@ -810,9 +818,9 @@ class H(BaseHTTPRequestHandler):
                 arreter_lab(rid)
                 etat(d, derush_ok=True, etape="Je prends ton dérush…")
                 try:   # le monter.py qui attendait est toujours là ? (Mac redémarré = non : on relance la suite)
-                    os.kill(int(e.get("pid_derush") or 0), 0)
-                    vivant = int(e.get("pid_derush") or 0) > 0 and "monter.py" in subprocess.run(
-                        ["ps", "-o", "command=", "-p", str(e["pid_derush"])], capture_output=True, text=True).stdout
+                    pid_vivant(int(e.get("pid_derush") or 0))
+                    vivant = int(e.get("pid_derush") or 0) > 0 and (os.name == "nt" or "monter.py" in subprocess.run(
+                        ["ps", "-o", "command=", "-p", str(e["pid_derush"])], capture_output=True, text=True).stdout)   # Windows : pas de ps
                 except Exception:
                     vivant = False
                 if not vivant:

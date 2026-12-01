@@ -8,12 +8,27 @@ skill supermonteur (transcription, dérush, plan.json, monte.sh) et tient à jou
 
 Un seul montage à la fois sur le Mac (8 Go) : on attend qu'aucun autre rendu HyperFrames ne tourne.
 """
-import datetime, fcntl, json, os, re, shutil, subprocess, sys, threading, time, unicodedata
+import datetime, json, os, re, shutil, subprocess, sys, threading, time, unicodedata
+try:
+    import fcntl
+except ImportError:   # Windows : même verrou avec msvcrt (1 octet en tête de fichier)
+    import msvcrt
+    class fcntl:
+        LOCK_EX, LOCK_NB = 2, 4
+        @staticmethod
+        def flock(f, op):
+            f.seek(0)
+            while True:
+                try:
+                    msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1); return
+                except OSError:
+                    if op & 4: raise BlockingIOError
+                    time.sleep(0.5)
 
 APP = os.path.dirname(os.path.abspath(__file__))
 SK = os.path.expanduser("~/.claude/skills/supermonteur")
 S = os.path.join(SK, "scripts")
-ENV = dict(os.environ, PATH=os.path.expanduser("~/.local/bin") + ":" + os.path.expanduser("~/.local/node/bin") + ":" + os.environ.get("PATH", ""))
+ENV = dict(os.environ, PATH=os.pathsep.join([os.path.expanduser("~/.local/bin"), os.path.expanduser("~/.local/node/bin"), os.environ.get("PATH", "")]), PYTHONUTF8="1")
 os.environ["PATH"] = ENV["PATH"]   # a_du_son lançait ffprobe sans ENV, tout rush plantait quand le serveur démarre sans PATH
 sys.path.insert(0, APP)
 import da as DA
@@ -528,7 +543,10 @@ def attendre_le_mac(D, dire=None):
     dire = dire or (lambda t: etat(D, etape=t))
     verrou = open(os.path.join(APP, ".rendu.lock"), "w")
     while True:
-        autres = subprocess.run(["pgrep", "-f", "hyperframes.*render"], capture_output=True, text=True).stdout.split()
+        try:
+            autres = subprocess.run(["pgrep", "-f", "hyperframes.*render"], capture_output=True, text=True).stdout.split()
+        except FileNotFoundError:   # Windows : pas de pgrep, le verrou de fichier suffit
+            autres = []
         if not autres:
             try:
                 fcntl.flock(verrou, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -567,13 +585,13 @@ def monte_sh(D, ici, dire):
     try:
         if son_seul(ici):
             dire("Je refais seulement le son : la vidéo reste la même (~20 s)…")
-            r = subprocess.run(["bash", os.path.join(S, "monte.sh"), "."], cwd=ici, env=dict(ENV, MIXSEUL="1"), capture_output=True, text=True)
+            r = subprocess.run([shutil.which("bash") or "bash", os.path.join(S, "monte.sh"), "."], cwd=ici, env=dict(ENV, MIXSEUL="1"), capture_output=True, text=True)
         else:
             dire("Je monte en express : titre + sous-titres (~1 min)…")
             r = subprocess.run(["python3", os.path.join(S, "express.py"), "."], cwd=ici, env=ENV, capture_output=True, text=True)
         if r.returncode == 2:
             dire("Je monte : composition, Gardien, rendu, son (~1 min 30)…")
-            r = subprocess.run(["bash", os.path.join(S, "monte.sh"), "."], cwd=ici, env=ENV, capture_output=True, text=True)
+            r = subprocess.run([shutil.which("bash") or "bash", os.path.join(S, "monte.sh"), "."], cwd=ici, env=ENV, capture_output=True, text=True)
         open(os.path.join(ici, "monte.log"), "w").write(r.stdout + r.stderr)
         if r.returncode or not os.path.exists(os.path.join(ici, "final.mp4")):
             stop = [l for l in (r.stdout + r.stderr).splitlines() if "⛔" in l or "❌" in l]
@@ -683,7 +701,7 @@ def rallonge_60(D, rush, vf):
     x = f"{60.6 - d:.2f}"
     tmp = os.path.join(D, "clip.tenu.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", clip, "-vf", f"tpad=stop_mode=clone:stop_duration={x}", "-af", f"apad=pad_dur={x}",
-                    "-c:v", "h264_videotoolbox", "-q:v", "75", "-g", "60", "-color_range", "tv", "-color_primaries", "bt709",
+                    *(["-c:v", "h264_videotoolbox"] if sys.platform == "darwin" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]), "-q:v", "75", "-g", "60", "-color_range", "tv", "-color_primaries", "bt709",
                     "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "aac", "-b:a", "192k", tmp], check=True)
     os.replace(tmp, clip)
     with open(os.path.join(D, "derush-tail.log"), "a") as f:

@@ -107,7 +107,7 @@ for iid, x, src in sorted(rows, key=lambda r: r[0]):
         else:
             br = "45M" if res(w, h) == "4K" else "20M"
             subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-ss", str(t0), "-i", src["path"], "-t", str(dur),
-                                   "-map_metadata", "0"] + (["-vf", "transpose=1" if rot == 90 else "transpose=2"] if rot else []) + ["-c:v", "h264_videotoolbox", "-b:v", br, "-pix_fmt", "yuv420p",
+                                   "-map_metadata", "0"] + (["-vf", "transpose=1" if rot == 90 else "transpose=2"] if rot else []) + [*(["-c:v", "h264_videotoolbox"] if sys.platform == "darwin" else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]), "-b:v", br, "-pix_fmt", "yuv420p",
                                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", dst])
         # vignette 600 px
         if kind == "PHOTOS":
