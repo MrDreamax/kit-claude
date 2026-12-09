@@ -2,7 +2,7 @@
 
 Écrans : 0 style · 1 retours · 2 Ma DA (tiroir SuperDA) · 3 télécharger. Les reels vivent dans reels/<id>/ (etat.json,
 retours.json, versions/). « Suivant : corrige mes retours » écrit reels/<id>/demande.json + a-corriger.json (la boîte
-que Claude lit, mode d'emploi : CLAUDE.md). Pas de publication ici : elle se fait dans le chat (skill publieur, Blotato).
+que Claude lit, mode d'emploi : CLAUDE.md). Pas de publication ici : elle se fait dans le chat (skill publieur : il prépare, tu postes à la main).
 """
 import datetime, io, json, mimetypes, os, re, shutil, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

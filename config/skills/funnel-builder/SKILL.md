@@ -98,4 +98,4 @@ La liste de ce qui reste, une action par message : domaine connecté, Stripe en 
 En cas d'échec (page qui ne charge pas, bouton introuvable après 2 ou 3 essais, extension Chrome muette) : arrête-toi, dis en une ligne ce qui bloque, écris une ligne dans ~/Documents/Brain/04-Audits/erreurs-taches.md (date, tâche, erreur).
 
 ## D'où vient ce skill
-Choix d'outil : GoHighLevel, seul à faire en natif commentaire Instagram vers DM, petit plus, offre en 1 clic, emails et formations. Le DM automatique peut aussi passer par Blotato (1 mot-clé = 1 réponse auto avec le lien).
+Choix d'outil : GoHighLevel, seul à faire en natif commentaire Instagram vers DM, petit plus, offre en 1 clic, emails et formations.

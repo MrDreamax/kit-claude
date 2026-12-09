@@ -79,7 +79,7 @@ Guide pas à pas de chaque outil : `~/Documents/Brain/GUIDE.md` (ou dis « montr
 - `scripteur` : « écris-moi 3 scripts sur… », « transcris / traduis cette vidéo ».
 - `supermonteur` : glisse un rush + « monte cette vidéo » → reel prêt (Style Lab pour mon style, Cut Notes pour mes retours).
 - `carrousel` : « fais-moi un carrousel sur… ».
-- `publieur` : « programme ma semaine » → publication via Blotato, jamais sans mon OK ; réponses automatiques mot-clé → lead magnet.
+- `publieur` : « programme ma semaine » → je prépare légende, cover, heure conseillée et fichiers ; tu postes à la main, je ne publie jamais ; mot-clé → lead magnet via GoHighLevel ou ManyChat si tu en as un, sinon à la main.
 - `stratege-contenu` : « mes chiffres », « quoi poster ? ».
 - `slides` : « fais-moi des slides pour ma vidéo / mon webinaire ».
 - `audit-insta` : « audite mon compte / ce compte » → note sur 100 et 3 leviers.

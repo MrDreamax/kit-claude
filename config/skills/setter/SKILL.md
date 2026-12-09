@@ -1,6 +1,6 @@
 ---
 name: setter
-description: Le Setter IA. Lit les commentaires de tes reels Instagram (via Blotato, sinon tu colles les commentaires), écarte le bruit (réponses automatiques, mots-clés seuls), qualifie chaque personne avec la grille (cible, objectif, blocage, un chiffre, se filme-t-elle), et prépare la réponse à ta voix - commentaire public ou premier DM, une seule question, jamais de prix. L'IA prépare, un humain envoie. Use when "setter", "qui a commenté", "commentaires", "qualifie", "leads Instagram", "qui est chaud", "réponds aux commentaires", "DM à préparer", "setting".
+description: Le Setter IA. Lit les commentaires de tes reels Instagram (tu les colles : texte ou captures), écarte le bruit (réponses automatiques, mots-clés seuls), qualifie chaque personne avec la grille (cible, objectif, blocage, un chiffre, se filme-t-elle), et prépare la réponse à ta voix - commentaire public ou premier DM, une seule question, jamais de prix. L'IA prépare, un humain envoie. Use when "setter", "qui a commenté", "commentaires", "qualifie", "leads Instagram", "qui est chaud", "réponds aux commentaires", "DM à préparer", "setting".
 ---
 
 # Le Setter IA : l'IA prépare, l'humain envoie
@@ -27,10 +27,9 @@ Tous les chemins partent de ~/Documents/Brain/.
 - Des commentaires de personnes privées : tu ne gardes dans le Brain que ce qu'il faut (pseudo, verdict, brouillon). Pas de profil détaillé, rien d'intime.
 
 ## Lire les commentaires (dans cet ordre)
-1. **Blotato** (connecteur branché) : `blotato_list_comments` sur ses derniers posts, et `blotato_list_conversations` / `blotato_list_messages` pour les DM. Lecture seulement : tu ne réponds jamais avec Blotato, l'humain envoie.
-2. **Apify** (service payant, compte sur apify.com ; vérifie son tarif sur le site) : si le connecteur est branché, l'acteur instagram scraper avec `resultsType: comments` sur les 5 derniers reels (ou ceux que l'utilisateur cite). Garde un budget raisonnable : demande avant un gros volume, et dis le coût estimé.
-3. **Sinon** : l'utilisateur colle les commentaires (texte ou captures : pseudo, texte, reel concerné, date).
-Écarte : les réponses automatiques (Blotato ou autre : « Envoyé ! Regarde tes DM »), les commentaires d'un seul mot-clé (la réponse automatique s'en charge), les emojis seuls, les comptes de marque, ses propres réponses.
+1. **Apify** (service payant, compte sur apify.com ; vérifie son tarif sur le site) : si le connecteur est branché, l'acteur instagram scraper avec `resultsType: comments` sur les 5 derniers reels (ou ceux que l'utilisateur cite). Garde un budget raisonnable : demande avant un gros volume, et dis le coût estimé.
+2. **Sinon** : l'utilisateur colle les commentaires (texte ou captures : pseudo, texte, reel concerné, date).
+Écarte : les réponses automatiques (ManyChat, GoHighLevel ou autre : « Envoyé ! Regarde tes DM »), les commentaires d'un seul mot-clé (la réponse automatique s'en charge), les emojis seuls, les comptes de marque, ses propres réponses.
 
 ## Qualifier (grille)
 Pour chaque personne qui reste :

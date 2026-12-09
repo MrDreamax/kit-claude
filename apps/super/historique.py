@@ -119,7 +119,7 @@ def publications():
         if not cles: continue
         tout = " ".join(r.values())
         statut = r.get("statut", "")
-        if not re.search(r"publi|programm|blotato", (statut + " " + tout).lower()): continue
+        if not re.search(r"publi|programm", (statut + " " + tout).lower()): continue
         if re.search(r"\b(préparé|annulé|abandonné)\b", statut.lower()) and "publi" not in statut.lower(): continue
         quoi = "carrousel" if "carrousel" in tout.lower() else "reel"
         out.append({"titre": _titre_pub(r.get(cles[1], "")), "date": _date(r.get(cles[0])), "reseaux": _reseaux(tout),

@@ -1,7 +1,7 @@
 """Réglages communs des applis de Super (chez l'utilisateur, jamais dans le code).
 
     config.json (à côté de ce fichier) : créé par install.sh, rempli au 1er lancement, jamais écrasé par une mise à jour.
-    La publication se fait dans le chat (skill publieur, Blotato), plus depuis les applis.
+    La publication se fait dans le chat (skill publieur : il prépare, tu postes à la main), plus depuis les applis.
 """
 import datetime
 import json

@@ -61,7 +61,7 @@ Le choix vaut accord pour télécharger ces logiciels depuis leurs sites officie
 - Python 3 : `python3 --version`. Absent sur Mac : `xcode-select --install` (la personne clique « Installer », 5 min).
 - Modules : `python3 -m pip install --user pymupdf pillow numpy onnxruntime faster-whisper`. Teste : `python3 -c "import fitz, PIL, numpy, faster_whisper"`.
 - Montage : `bash ~/.claude/skills/supermonteur/scripts/setup.sh` (Mac/Linux, ou Git Bash sous Windows) ajoute mediapipe, le Chrome de rendu et le modèle de détourage, puis dit « SETUP OK » ou ce qui manque encore (Node, ffmpeg). À lancer une fois, après les points ci-dessus.
-- Comptes payants, facultatifs (ne rien acheter, juste le dire en 1 ligne si la personne demande) : Blotato (publication sur tous les réseaux + réponses automatiques en DM, ~29 $/mois, blotato.com), Epidemic Sound (musique), ElevenLabs (transcription des rushs, elevenlabs.io), Apify (lecture de comptes Instagram). Chaque skill marche sans, en mode plus manuel.
+- Comptes payants, facultatifs (ne rien acheter, juste le dire en 1 ligne si la personne demande) : Epidemic Sound (musique), ElevenLabs (transcription des rushs, elevenlabs.io), Apify (lecture de comptes Instagram). Chaque skill marche sans, en mode plus manuel.
 
 Un échec ? Trouve la cause (réseau, place disque, droits), corrige, réessaie une fois. Sinon ouvre la page officielle et donne l'action en une ligne.
 

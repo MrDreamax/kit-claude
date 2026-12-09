@@ -1324,7 +1324,7 @@ def ecrire_publication(ids):
                      donnees_reseau={"instagram": {"instagramData": {"type": "TRIAL_REEL"}}})
         contenus.append(x)
     ecrire("publication.json", {
-        "_doc": "Demande du cockpit : RIEN n'est programmé. Claude la fait passer par le Publieur (Blotato) seulement après un OK "
+        "_doc": "Demande du cockpit : RIEN n'est programmé. Claude prépare le paquet avec le Publieur (la personne poste à la main) seulement après un OK "
                 "dans le chat. donnees_reseau = les données à envoyer pour chaque réseau.",
         "statut": "à valider dans le chat", "demande_le": time.strftime("%Y-%m-%d %H:%M"), "fuseau": fuseau(),
         "dossier": D, "contenus": contenus, "alertes": alertes,

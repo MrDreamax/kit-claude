@@ -56,8 +56,8 @@ La forme :
 5. Board copy avant de livrer la version finale : Copy Chief A et Closer en parallèle, puis Copy Chief B qui les contredit. Tu appliques seul ce qui ne touche à aucun choix de l'utilisateur ; le reste devient des choix à boutons.
 6. Vérification : capture pleine page à 390 px (iframe de 390 px dans Chrome headless, facteur 2 maximum pour rester sous 16 384 px), contrôle qu'aucun texte ne déborde, puis envoi de la capture.
 
-### B. DM automatique (mot-clé, Blotato par défaut)
-1 mot-clé du CTA = 1 réponse automatique Blotato qui envoie le lead magnet de CE mot (connecteur Blotato, `blotato_create_automation` : déclencheur commentaire + DM, créée en brouillon, montrée, activée seulement après le OK de l'utilisateur ; réponse publique sous le commentaire écrite dans sa langue). Pas de lead magnet (lien) pour ce mot : demande-le à l'utilisateur et attends, aucune automatisation avant sa réponse, jamais de lien inventé.
+### B. DM automatique (mot-clé, GoHighLevel ou ManyChat si le client en a, sinon à la main)
+1 mot-clé du CTA = 1 réponse automatique qui envoie le lead magnet de CE mot. Tu écris les textes (DM + réponse publique sous le commentaire, dans sa langue) ; la personne les colle dans GoHighLevel ou ManyChat si elle en a un, sinon elle répond à la main. Pas de lead magnet (lien) pour ce mot : demande-le à l'utilisateur et attends, aucun texte de DM avant sa réponse, jamais de lien inventé.
 1 message court + le lien + 1 question qui fait répondre. Exemple : « Voilà ton plan 👇 [lien] / Dis-moi : aujourd'hui, qu'est-ce qui te fait abandonner au bout de 3 semaines ? ». Règle Meta : 1 réponse privée par commentaire ; relance automatique seulement si la personne a répondu (fenêtre de 24 h).
 
 ### C. Séquences d'emails

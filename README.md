@@ -6,10 +6,9 @@ Tout tourne sur ton ordinateur (**Mac ou Windows**), avec ton abonnement Claude.
 ## Avant de commencer
 1. **Claude (obligatoire)** : l'app sur claude.ai/download, abonnement Pro ou plus (le gratuit n'ouvre pas l'onglet Code).
 2. **ElevenLabs (obligatoire pour monter et transcrire)** : compte sur elevenlabs.io, formule Starter (environ 5 €/mois, suffit largement ; Creator si un jour il en manque). Crée une clé API. Après l'installation : copie-la, puis dis à Claude « Range ma clé ElevenLabs ».
-3. **Blotato (obligatoire pour publier)** : compte sur blotato.com (~29 $/mois), branche tes réseaux. Puis dans Claude : Réglages > Connecteurs > Blotato. Il publie tes reels et envoie tes cadeaux en message privé quand on commente ton mot-clé.
-4. **Les 100 musiques (obligatoire pour les montages)** : télécharge le fichier des musiques (lien envoyé à part). Pendant l'installation, Claude te le demande et le range tout seul.
-5. **Google Chrome (obligatoire pour les carrousels et les PDF)** : google.com/chrome.
-6. **Conseillés** : Wispr Flow (wisprflow.ai, tu dictes au lieu d'écrire), Obsidian (obsidian.md, pour lire ta mémoire), Fathom (fathom.video, tes appels transcrits).
+3. **Les 100 musiques (obligatoire pour les montages)** : télécharge le fichier des musiques (lien envoyé à part). Pendant l'installation, Claude te le demande et le range tout seul.
+4. **Google Chrome (obligatoire pour les carrousels et les PDF)** : google.com/chrome.
+5. **Conseillés** : Wispr Flow (wisprflow.ai, tu dictes au lieu d'écrire), Obsidian (obsidian.md, pour lire ta mémoire), Fathom (fathom.video, tes appels transcrits).
 
 ## Installer (ou mettre à jour)
 1. Ouvre l'app Claude sur ton ordinateur, onglet **Code**.
@@ -23,7 +22,7 @@ Ton guide pas à pas (chaque outil, la phrase à dire, ce que ça donne) : `Docu
 
 ## Les 26 outils
 - **Démarrer** : Bienvenue, Import ChatGPT, Logiciels, Positionneur
-- **Contenu** : Scripteur, Monteur (avec Style Lab et Cut Notes), Carrousel, Publieur (Blotato), Stratège, Slides, Audit Insta
+- **Contenu** : Scripteur, Monteur (avec Style Lab et Cut Notes), Carrousel, Publieur (prépare, tu postes à la main), Stratège, Slides, Audit Insta
 - **Vendre** : Offre, Copywriter, Funnel builder, Page produit, Usine à pubs, Pilote pub, Setter, Closer, Messagerie, Relanceur, Suivi client, Préparateur coaching
 - **Équipe** : Team (13 agents qui débattent), Tuto vers agent, Audit des croyances
 - **En coulisse** : Ma marque, Anti-IA, Design Apple, Le Limier et Le Stagiaire (agents)

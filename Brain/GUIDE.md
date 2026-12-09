@@ -57,10 +57,10 @@ Règle de base : Claude prépare, toi tu décides. Rien n'est envoyé, publié o
 - **Ça te donne** : les images + la légende, prêtes à poster.
 
 ### Le Publieur
-- **C'est quoi** : il programme tes reels et carrousels sur tous tes réseaux, via Blotato (un site payant qui publie sur tous tes réseaux à ta place).
-- **La phrase** : « Programme ma semaine » · « Publie ce reel maintenant »
-- **Ça te donne** : la légende, la bonne heure, tout part tout seul. Seulement après ton OK.
-- **Bonus** : « Quand quelqu'un commente GUIDE, envoie-lui mon guide » → il envoie ton cadeau en message privé tout seul. Il te demande le lien si tu ne l'as pas donné.
+- **C'est quoi** : il prépare la publication de tes reels et carrousels (légende, cover, bonne heure, fichiers prêts). Tu postes toi-même, à la main.
+- **La phrase** : « Prépare ma semaine » · « Prépare la publication de ce reel »
+- **Ça te donne** : la légende, la bonne heure, les fichiers prêts. Il ne poste jamais à ta place.
+- **Bonus** : « Quand quelqu'un commente GUIDE, envoie-lui mon guide » → il t'écrit le message privé du cadeau. Tu le colles dans ton outil (GoHighLevel ou ManyChat) ou tu réponds à la main. Il te demande le lien si tu ne l'as pas donné.
 
 ### Le Stratège
 - **C'est quoi** : il lit tes chiffres et te dit quoi refaire et quoi arrêter.
@@ -172,7 +172,6 @@ Ce qu'on utilise, et à quoi ça sert. Claude t'aide à tout installer : dis « 
 
 ### Ceux qu'il te faut
 - **Claude** : ton assistant. C'est lui qui fait tout : tu lui parles dans le chat. Il faut l'abonnement Pro (environ 20 € par mois).
-- **Blotato** : il publie tes vidéos sur tous tes réseaux à ta place, et envoie ton cadeau en message privé quand quelqu'un écrit ton mot en commentaire (environ 26 € par mois).
 - **ElevenLabs, offre Starter** : il écoute ta vidéo et écrit tes sous-titres sans faute (environ 5 € par mois, largement assez).
 - **Google Chrome** : ton navigateur internet. Claude s'en sert pour fabriquer tes carrousels et tes PDF. Gratuit.
 - **Le pack de musiques** : les musiques de fond de tes vidéos. Le lien t'est envoyé à part : mets le fichier dans Téléchargements, Claude le range tout seul.
@@ -191,7 +190,6 @@ Ce qu'on utilise, et à quoi ça sert. Claude t'aide à tout installer : dis « 
 - Tout ce que tu dis d'important y est rangé tout seul.
 
 ## Les mots compliqués, en simple
-- **Blotato** : le site qui publie tes vidéos sur tous tes réseaux et envoie tes cadeaux en message privé.
 - **GoHighLevel** : un logiciel pour vendre en ligne (pages, paiements, emails).
 - **Meta** : la société de Facebook et Instagram. Tes pubs passent par elle.
 - **Style Lab** : la page où tu choisis ton look de montage en cliquant.

@@ -11,7 +11,7 @@ Avant de faire le moindre carrousel, sauf si la personne l'a déjà dit : 2 BOUT
 - On fait le carrousel dans le chat, sans ouvrir d'appli avant. Rendu des images : Google Chrome doit être installé sur le Mac (google.com/chrome) ; absent = dis-le en 1 ligne avec ce lien.
 - Ses photos : celles qu'il glisse dans le chat, ou `~/Documents/Brain/00-Moi/photos/` s'il en a rangé. Jamais une photo inventée, jamais d'image IA.
 - Sa voix : `~/Documents/Brain/00-Moi/` s'il est rempli. Pas de veille, pas d'onglet SuperDA : sa DA est déjà réglée (`~/Documents/SuperApps/superda/da.json`).
-- Publier : c'est le skill `publieur` (Blotato), après son OK.
+- Publier : c'est le skill `publieur` (il prépare, je poste moi-même).
 - Un fichier ou un skill cité plus bas qui n'existe pas chez lui : ignore-le.
 
 # Le Carrousel : une grande idée, le moins de slides possible, la DA de la marque
@@ -33,7 +33,7 @@ Seulement des images qu'il accepte : ses interdits (shooting, look, période) so
 - 3 départs : **Un reel** (fichier OU lien Instagram / TikTok / YouTube : images + texte du reel, voir 3 bis) · **Un carrousel à reprendre** (lien d'un carrousel qui marche, : FIDÈLE à son concept et son style : mise en page, couleurs, ordre, rythme ; on change SEULEMENT la police et les mots ; images : je les propose ou je les demande à l’utilisateur, slide par slide) · **Une idée** (sujet écrit ou dicté).
 - Je fabrique tout d'un coup (pas de validation du texte avant), les slides apparaissent une par une.
 - Puis écran de retours (une slide en grand, retour accroché à la slide, « Corrigé ✓ ▶ Revoir », « Suivant : corrige mes retours » / « C'est parfait, on publie ») ; « Ma DA » en tiroir.
-- Publier : skill `publieur` (Blotato), après son OK, sur les réseaux qu'il a cochés. Légende écrite par moi, courte.
+- Publier : skill `publieur` (il prépare le paquet, je poste moi-même), sur les réseaux que j'ai cochés. Légende écrite par moi, courte.
 - **Plus d'alternance obligatoire photo / dessin** : chaque slide prend le visuel qui sert son idée.
 - Pas de nombre de slides imposé. Jamais de ponctuation seule en fin de ligne.
 
@@ -104,7 +104,7 @@ Dès que le rendu est vérifié, ouvre Slide Notes SANS demander, comme Cut Note
 3. 2 boutons dans le chat : « Corriger » et « C'est parfait ». « Corriger » = lire `notes/current`, 1 ligne de plan par retour, corriger, relancer le moteur, refaire 1 à 3 (même page). « Corriger » sans note : demande en 1 ligne s'il a laissé des retours.
 
 ### 8. Publier (dès « C'est parfait »)
-Propose tout de suite 2 boutons : « Publier maintenant » / « Programmer » (Blotato, skill publieur, toutes les plateformes qui prennent les carrousels, comptes par défaut). Images = `slide-1.png`, `slide-2.png`… dans l'ordre, légende = `legende.txt`. Rien ne part sans un de ces 2 clics.
+Propose tout de suite le paquet prêt à poster (skill publieur : légende, heure conseillée ; la personne poste elle-même, à la main). Images = `slide-1.png`, `slide-2.png`… dans l'ordre, légende = `legende.txt`. Je ne publie jamais à sa place.
 
 ### 9. Livrer
 - `SendUserFile` de la planche + 3 à 5 lignes : sujet, d'où il vient (veille, script…), ce qui reste à faire.
